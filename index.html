@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全流程营销操盘手判断力与归因实战系统</title>
+    <!-- Tailwind CSS 已本地化（离线投影内训可用，不依赖外网 CDN） -->
+    <script src="assets/vendor/tailwindcss-3.4.17.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/print.css">
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-amber-950">
+
+    <!-- 投影模式退出悬浮条 -->
+    <div class="projector-exit-bar fixed top-3 right-4 z-50 items-center gap-2 bg-slate-900/95 text-white px-4 py-2 rounded-full shadow-xl text-xs no-print">
+        <span class="text-amber-300 font-semibold">投影讲课模式已开启</span>
+        <span class="text-slate-400">按 Esc 或点击退出</span>
+        <button id="exitProjectorBtn" type="button" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold cursor-pointer">退出</button>
+    </div>
+
+    <!-- 移动端顶部栏 -->
+    <header class="lg:hidden sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-stone-200 px-4 py-3 flex items-center justify-between no-print">
+        <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-700 shrink-0"></span>
+            <span class="font-bold text-slate-900 text-sm truncate">全类目通用营销操盘系统</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="window.CourseOS.utils.printCurrentPage()" class="text-xs font-semibold bg-slate-900 text-white px-2.5 py-1.5 rounded-lg cursor-pointer">PDF</button>
+            <button id="mobileMenuBtn" type="button" class="p-1.5 rounded-lg text-slate-700 hover:bg-stone-200/70 cursor-pointer" aria-label="打开目录">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- 移动端抽屉目录 -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden no-print">
+        <div id="mobileDrawerBackdrop" class="fixed inset-0 bg-slate-900/40"></div>
+        <aside class="fixed top-0 left-0 bottom-0 w-72 bg-white shadow-2xl flex flex-col">
+            <div class="p-4 border-b border-stone-200 flex items-center justify-between">
+                <div>
+                    <div class="text-xs font-bold text-amber-800">MARKETING OPS OS</div>
+                    <div class="text-sm font-extrabold text-slate-900">知识库 · 工具库</div>
+                </div>
+                <button id="closeDrawerBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+            </div>
+            <nav id="mobileNav" class="flex-1 overflow-y-auto p-3 space-y-1"></nav>
+            <div class="p-3 border-t border-stone-200 bg-stone-50">
+                <button type="button" onclick="window.CourseOS.utils.printCurrentPage()" class="w-full py-2 px-3 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer">打印 / 导出 PDF</button>
+            </div>
+        </aside>
+    </div>
+
+    <div class="min-h-screen">
+        <!-- 桌面端左侧固定导航 -->
+        <aside class="app-sidebar hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 bg-white border-r border-stone-200 z-30 no-print">
+            <div class="p-5 border-b border-stone-100">
+                <a href="#/kb/overview" class="block">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px] font-bold tracking-wider mb-2.5">
+                        MARKETING OPS OS · v5.0
+                    </div>
+                    <div class="text-sm font-extrabold text-slate-900 leading-snug">全流程营销操盘手<br>判断力与归因实战系统</div>
+                    <div class="text-[10px] text-stone-400 mt-1">快消 · 耐消 · 服务 · 虚拟通用</div>
+                </a>
+            </div>
+            <nav id="desktopNav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1"></nav>
+            <div class="p-3.5 border-t border-stone-100 bg-stone-50/80 space-y-2">
+                <button id="projectorToggleBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-stone-100 text-slate-800 border border-stone-300 text-xs font-semibold transition cursor-pointer">
+                    投影讲课模式
+                </button>
+                <button type="button" onclick="window.CourseOS.utils.printCurrentPage()" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                    打印 / 导出当前页 PDF
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="app-main">
+            <div class="hidden lg:flex items-center justify-between px-8 py-3 border-b border-stone-200/80 bg-[#FAF9F6]/90 backdrop-blur-sm sticky top-0 z-20 no-print">
+                <div class="flex items-center gap-2 text-xs text-stone-500">
+                    <a href="#/kb/overview" class="hover:text-slate-900 transition">知识库</a>
+                    <span>/</span>
+                    <span id="topBreadcrumb" class="font-semibold text-slate-800">总览与六阶段闭环</span>
+                </div>
+                <div class="flex items-center gap-3 text-xs text-stone-500">
+                    <a href="#/kb/raw-catalog" class="hover:text-slate-900 transition">原始目录 (76)</a>
+                    <span class="w-1 h-1 rounded-full bg-stone-300"></span>
+                    <a href="#/tools" class="hover:text-indigo-700 font-semibold text-indigo-800 transition">营销工具库 (13) →</a>
+                </div>
+            </div>
+
+            <div class="content-container max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-10">
+                <div id="viewContainer"></div>
+                <div id="pagerBar" class="pager-bar no-print"></div>
+                <footer class="pt-6 mt-8 border-t border-stone-200/70 text-center text-[11px] text-stone-400 pb-4">
+                    全流程营销操盘手判断力与归因实战系统 · 营销知识库 × 独立营销工具库 · 脱离具体平台与类目，用真实数据做经营决策。
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <div id="courseToast"></div>
+
+    <!-- 经典模块化脚本按依赖顺序加载（兼容 file:// 双击直接打开，无 CORS 报错） -->
+    <script src="js/core/namespace.js"></script>
+    <script src="js/data/course-meta.js"></script>
+    <script src="js/data/metrics-kb-part1.js"></script>
+    <script src="js/data/metrics-kb-part2.js"></script>
+    <script src="js/data/kb-topics-diagnostics.js"></script>
+    <script src="js/data/tools-catalog.js"></script>
+    <script src="js/components/decision-tree.js"></script>
+    <script src="js/components/relation-network.js"></script>
+    <script src="js/components/metric-kb-viewer.js"></script>
+    <script src="js/components/tool-engine.js"></script>
+    <script src="js/core/renderer.js"></script>
+    <script src="js/core/router.js"></script>
+</body>
+</html>

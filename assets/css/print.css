@@ -1,0 +1,90 @@
+/* =====================================================================
+   打印 / 导出 PDF 专用样式
+   ===================================================================== */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm 11mm;
+    }
+
+    body,
+    body.projector-mode {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 11px !important;
+        line-height: 1.48 !important;
+    }
+
+    .no-print,
+    .app-sidebar,
+    .projector-exit-bar,
+    #mobileDrawer,
+    #courseToast,
+    .pager-bar {
+        display: none !important;
+    }
+
+    .app-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .content-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .course-card,
+    .print-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .print-dark-reset {
+        background: #F8FAFC !important;
+        color: #0F172A !important;
+        border: 1px solid #94A3B8 !important;
+    }
+
+    .print-dark-reset * {
+        color: #0F172A !important;
+    }
+
+    .formula-block {
+        background: #F8FAFC !important;
+        border: 1px solid #CBD5E1 !important;
+        border-left: 3px solid #4338CA !important;
+        break-inside: avoid;
+    }
+
+    /* 打印时自动展开随堂测验解析（使用 CSS 展示内部内容） */
+    details.quiz-disclosure > *:not(summary) {
+        display: block !important;
+    }
+
+    table {
+        font-size: 10px !important;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    .mental-model-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .print-keep-grid {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+}

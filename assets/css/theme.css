@@ -1,0 +1,717 @@
+/* =====================================================================
+   《全流程营销操盘手判断力与归因实战系统》主样式表
+   设计语言：温润米白底色 (#FAF9F6) + 低饱和矿石色系 + 投影讲课模式
+   ===================================================================== */
+
+:root {
+    --bg-canvas: #FAF9F6;
+    --bg-surface: #FFFFFF;
+    --bg-muted: #F4F2EC;
+    --border-subtle: #E7E5E4;
+    --border-strong: #D6D3D1;
+
+    --ink-primary: #0F172A;
+    --ink-body: #334155;
+    --ink-muted: #64748B;
+
+    /* 低饱和矿石色系 */
+    --mineral-slate: #0F172A;
+    --mineral-amber: #B45309;
+    --mineral-amber-bg: #FEF3C7;
+    --mineral-pine: #047857;
+    --mineral-pine-bg: #ECFDF5;
+    --mineral-indigo: #4338CA;
+    --mineral-indigo-bg: #EEF2FF;
+    --mineral-ochre: #BE123C;
+    --mineral-ochre-bg: #FFF1F2;
+    --mineral-sky: #0369A1;
+    --mineral-sky-bg: #F0F9FF;
+
+    --sidebar-width: 19rem;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-body);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    line-height: 1.6;
+}
+
+/* 自定义细滚动条 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1EFEA; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* 主框架布局 */
+.app-sidebar {
+    width: var(--sidebar-width);
+    transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.app-main {
+    margin-left: var(--sidebar-width);
+    transition: margin-left 0.22s ease;
+}
+
+@media (max-width: 1023px) {
+    .app-main {
+        margin-left: 0;
+    }
+}
+
+/* 左侧导航激活与折叠 */
+.nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.42rem 0.7rem;
+    border-radius: 0.55rem;
+    border-left: 3px solid transparent;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: #475569;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-item:hover {
+    background-color: #F4F2EC;
+    color: #0F172A;
+}
+
+.nav-item.active {
+    background-color: #F1EFEA;
+    color: #0F172A;
+    font-weight: 700;
+    border-left-color: var(--mineral-amber);
+}
+
+.nav-group-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #475569;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.nav-group-toggle:hover {
+    background-color: #F8F6F1;
+}
+
+.nav-group-chevron {
+    transition: transform 0.18s ease;
+}
+
+.nav-group.collapsed .nav-group-body {
+    display: none;
+}
+
+.nav-group.collapsed .nav-group-chevron {
+    transform: rotate(-90deg);
+}
+
+/* 通用卡片与公式框 */
+.course-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.formula-block {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-left: 3.5px solid var(--mineral-indigo);
+    border-radius: 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace;
+    color: #1E1B4B;
+}
+
+/* 占位标签 & 完成标签 */
+.badge-ready {
+    background: var(--mineral-pine-bg);
+    color: var(--mineral-pine);
+    border: 1px solid #A7F3D0;
+}
+
+.badge-placeholder {
+    background: #F5F5F4;
+    color: #78716C;
+    border: 1px solid #E7E5E4;
+}
+
+/* 筛选按钮激活态 */
+.chip-btn {
+    border: 1px solid var(--border-subtle);
+    background: #FFFFFF;
+    color: #475569;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.chip-btn:hover {
+    background: #F4F2EC;
+    color: #0F172A;
+}
+
+.chip-btn.active {
+    background: var(--mineral-slate);
+    color: #FFFFFF;
+    border-color: var(--mineral-slate);
+}
+
+/* 折叠解析 details 样式 */
+details.quiz-disclosure summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+details.quiz-disclosure summary::-webkit-details-marker {
+    display: none;
+}
+
+details.quiz-disclosure[open] .disclosure-arrow {
+    transform: rotate(90deg);
+}
+
+.disclosure-arrow {
+    display: inline-block;
+    transition: transform 0.18s ease;
+}
+
+/* 交易闭环条形瀑布图 */
+.waterfall-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.waterfall-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+}
+
+/* 决策树选项卡片 */
+.tree-option-btn {
+    text-align: left;
+    border: 1px solid var(--border-subtle);
+    background: #FFFFFF;
+    border-radius: 0.9rem;
+    padding: 0.85rem 1rem;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.tree-option-btn:hover {
+    border-color: var(--mineral-indigo);
+    background: #F8FAFC;
+    transform: translateY(-1px);
+}
+
+.tree-option-btn.selected {
+    border-color: var(--mineral-indigo);
+    background: var(--mineral-indigo-bg);
+}
+
+/* 输入框统一质感 */
+.calc-input {
+    width: 100%;
+    padding: 0.42rem 0.65rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    border-radius: 0.6rem;
+    border: 1px solid #D6D3D1;
+    background: #FFFFFF;
+    color: #0F172A;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.calc-input:focus {
+    outline: none;
+    border-color: #4338CA;
+    box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12);
+}
+
+.calc-input-dark {
+    width: 100%;
+    padding: 0.42rem 0.65rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    border-radius: 0.6rem;
+    border: 1px solid #334155;
+    background: #1E293B;
+    color: #F8FAFC;
+}
+
+.calc-input-dark:focus {
+    outline: none;
+    border-color: #F59E0B;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
+/* 投影讲课模式（大字宽屏） */
+body.projector-mode {
+    font-size: 18px;
+}
+
+body.projector-mode .app-sidebar {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.projector-mode .app-main {
+    margin-left: 0 !important;
+}
+
+body.projector-mode .content-container {
+    max-width: 78rem !important;
+}
+
+body.projector-mode .projector-exit-bar {
+    display: flex !important;
+}
+
+.projector-exit-bar {
+    display: none;
+}
+
+/* 轻量 Toast */
+#courseToast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 90;
+    padding: 0.65rem 1rem;
+    border-radius: 0.75rem;
+    background: #0F172A;
+    color: #F8FAFC;
+    font-size: 0.8rem;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#courseToast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================================================
+   第二/三级导航、指标档案与来源口径徽标（Phase 1 框架样式）
+   ===================================================================== */
+.stage-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: #F1EFEA;
+    color: #334155;
+    border: 1px solid #E7E5E4;
+}
+
+.subnav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #475569;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    transition: all 0.15s ease;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.subnav-pill:hover {
+    background: #F4F2EC;
+    color: #0F172A;
+    border-color: var(--border-strong);
+}
+
+.subnav-pill.active {
+    background: var(--mineral-slate);
+    color: #FFFFFF;
+    border-color: var(--mineral-slate);
+}
+
+.badge-screenshot {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: var(--mineral-indigo-bg);
+    color: var(--mineral-indigo);
+    border: 1px solid #C7D2FE;
+    white-space: nowrap;
+}
+
+.badge-extended {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: var(--mineral-sky-bg);
+    color: var(--mineral-sky);
+    border: 1px solid #BAE6FD;
+    white-space: nowrap;
+}
+
+.badge-pending {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: var(--mineral-amber-bg);
+    color: var(--mineral-amber);
+    border: 1px solid #FDE68A;
+    white-space: nowrap;
+}
+
+.metric-archive-row {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0.5rem 1.25rem;
+    padding: 0.78rem 1rem;
+    border-bottom: 1px solid #F1EFEA;
+    align-items: start;
+}
+
+.metric-archive-row:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 639px) {
+    .metric-archive-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+}
+
+/* =====================================================================
+   v5.0 双一级板块切换 · A/B/C/D/E 五类徽标 · 9口径网格 · 多方案对比
+   ===================================================================== */
+.primary-switch-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3rem;
+    padding: 0.25rem;
+    border-radius: 0.75rem;
+    background: #EFECE6;
+    border: 1px solid var(--border-subtle);
+}
+
+.primary-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 0.55rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #475569;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.primary-switch-btn:hover {
+    color: #0F172A;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.primary-switch-btn.active {
+    background: #0F172A;
+    color: #FDE68A;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+.badge-cls-A,
+.badge-cls-B,
+.badge-cls-C,
+.badge-cls-D,
+.badge-cls-E {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.48rem;
+    border-radius: 0.38rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.badge-cls-A { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
+.badge-cls-B { background: #F0F9FF; color: #075985; border-color: #BAE6FD; }
+.badge-cls-C { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+.badge-cls-D { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+.badge-cls-E { background: #FFF1F2; color: #9F1239; border-color: #FECDD3; }
+
+.caliber-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid #F1EFEA;
+}
+
+.caliber-cell {
+    padding: 0.68rem 0.9rem;
+    border-bottom: 1px solid #F1EFEA;
+    border-right: 1px solid #F1EFEA;
+}
+
+.caliber-cell:nth-child(2n) {
+    border-right: none;
+}
+
+@media (max-width: 767px) {
+    .caliber-grid {
+        grid-template-columns: 1fr;
+    }
+    .caliber-cell {
+        border-right: none;
+    }
+}
+
+.rel-type-tab {
+    padding: 0.5rem 0.95rem;
+    border-radius: 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid var(--border-subtle);
+    background: #FFFFFF;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.rel-type-tab:hover {
+    background: #F4F2EC;
+    color: #0F172A;
+}
+
+.rel-type-tab.active {
+    background: #0F172A;
+    color: #FDE68A;
+    border-color: #0F172A;
+}
+
+.compare-table th {
+    background: #0F172A;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.55rem 0.7rem;
+    white-space: nowrap;
+}
+
+.compare-table td {
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid #F1EFEA;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.tool-missing-box {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px dashed rgba(251, 191, 36, 0.65);
+    color: #FEF3C7;
+}
+
+@media print {
+    .tool-missing-box {
+        background: #FFFBEB !important;
+        color: #78350F !important;
+        border-color: #D97706 !important;
+    }
+}
+
+/* =====================================================================
+   E类第二轮治理：五级定义可信度徽标 · 四类公式属性徽标 · 推断声明横幅
+   ===================================================================== */
+.cred-badge,
+.ftype-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 0.38rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    line-height: 1.35;
+}
+
+/* 五级定义可信度 */
+.cred-official {
+    background: #EEF2FF;
+    color: #312E81;
+    border-color: #A5B4FC;
+}
+.cred-math {
+    background: #F0F9FF;
+    color: #0C4A6E;
+    border-color: #7DD3FC;
+}
+.cred-model {
+    background: #ECFDF5;
+    color: #065F46;
+    border-color: #6EE7B7;
+}
+.cred-inference {
+    background: #FFFBEB;
+    color: #92400E;
+    border: 1px dashed #D97706;
+}
+.cred-unknown {
+    background: #F5F5F4;
+    color: #57534E;
+    border-color: #D6D3D1;
+}
+
+/* 四类公式属性 */
+.ftype-official {
+    background: #E0E7FF;
+    color: #3730A3;
+    border-color: #C7D2FE;
+}
+.ftype-math {
+    background: #E0F2FE;
+    color: #0369A1;
+    border-color: #BAE6FD;
+}
+.ftype-business {
+    background: #D1FAE5;
+    color: #047857;
+    border-color: #A7F3D0;
+}
+.ftype-inferred {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px dashed #B45309;
+}
+
+/* 个人理解强制声明横幅 */
+.inference-disclaimer-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.85rem;
+    background: #FFFBEB;
+    border: 1.5px dashed #D97706;
+    color: #78350F;
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.official-verify-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.85rem;
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    border-left: 4px solid #4338CA;
+    color: #1E1B4B;
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+.inference-card {
+    background: #FFFFFF;
+    border: 1.5px solid #FDE68A;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(180, 83, 9, 0.06);
+}
+
+.inference-card-header {
+    background: #92400E;
+    color: #FEF3C7;
+    padding: 0.68rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.inference-row {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 0.5rem 1.25rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #FEF3C7;
+    align-items: start;
+}
+
+.inference-row:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 639px) {
+    .inference-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+}
+
+@media print {
+    .inference-disclaimer-banner {
+        background: #FFFBEB !important;
+        border: 1.5px solid #92400E !important;
+        color: #451A03 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .official-verify-banner {
+        background: #F1F5F9 !important;
+        border: 1px solid #334155 !important;
+        color: #0F172A !important;
+    }
+    .inference-card {
+        border: 1px solid #92400E !important;
+        break-inside: avoid;
+    }
+    .inference-card-header {
+        background: #F5F5F4 !important;
+        color: #0F172A !important;
+        border-bottom: 1px solid #92400E !important;
+    }
+}
